@@ -1,4 +1,3 @@
-
 import javax.swing.SwingUtilities;
 
 import com.unpri.charactermanager.model.Character;
@@ -10,13 +9,11 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Menjalankan aplikasi Swing pada Event Dispatch Thread
         SwingUtilities.invokeLater(() -> {
 
-            // Membuat objek CharacterManager
             CharacterManager manager = new CharacterManager();
 
-            // Menambahkan 5 karakter awal
+            // Menambahkan 8 karakter awal
             manager.addCharacter(
                     new Character("Arjuna", CharacterType.WARRIOR, 5));
 
@@ -31,36 +28,22 @@ public class Main {
 
             manager.addCharacter(
                     new Character("Luna", CharacterType.MAGE, 6));
-                manager.addCharacter(
-                new Character("Sinta", CharacterType.HEALER, 2)
-                );
-            // Penanda agar karakter tambahan hanya dimasukkan satu kali
-            final boolean[] sudahDitambahkan = {false};
 
-            // Referensi jendela aplikasi
-            final MainWindow[] windowRef = new MainWindow[1];
+            manager.addCharacter(
+                    new Character("Sinta", CharacterType.HEALER, 2));
 
-            // Membuat MainWindow
-            windowRef[0] = new MainWindow(manager, event -> {
+            manager.addCharacter(
+                    new Character("Raphael", CharacterType.HEALER, 8));
 
-                // Menambahkan 2 karakter ketika tombol ditekan
-                if (!sudahDitambahkan[0]) {
+            manager.addCharacter(
+                    new Character("Diana", CharacterType.ARCHER, 9));
 
-                    manager.addCharacter(
-                            new Character("Raphael", CharacterType.HEALER, 8));
-
-                    manager.addCharacter(
-                            new Character("Diana", CharacterType.ARCHER, 9));
-
-                    sudahDitambahkan[0] = true;
-                }
-
-                // Memperbarui tampilan daftar karakter dan rata-rata level
-                windowRef[0].refreshCharacterList();
+            // Membuat jendela aplikasi
+            MainWindow window = new MainWindow(manager, event -> {
+                // Aksi tombol akan dikembangkan pada tahap berikutnya.
             });
 
-            // Menampilkan jendela aplikasi
-            windowRef[0].setVisible(true);
+            window.setVisible(true);
         });
     }
 }

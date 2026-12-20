@@ -270,3 +270,60 @@ NIM: 253303621230
 Program Studi: Sistem Informasi  
 Universitas Prima Indonesia  
 Mata Kuliah: Pemrograman Berorientasi Objek
+
+
+---
+
+# Character Manager Sprint #5 — AP16 (v0.5)
+
+**BorderLayout, Scrollable List, Role Legend, dan Status Bar**
+
+## 1. Hasil Implementasi
+
+Pada AP16, aplikasi Character Manager dikembangkan dari versi v0.4 menjadi v0.5. Pengembangan berfokus pada pengaturan tata letak menggunakan BorderLayout dan penambahan area daftar karakter yang dapat digulir.
+
+Fitur yang diimplementasikan:
+
+1. **BorderLayout:** Membagi jendela menjadi beberapa area, yaitu NORTH, CENTER, EAST, dan SOUTH.
+2. **JScrollPane:** Menampilkan daftar karakter agar dapat digulir ketika ruang tampilan terbatas.
+3. **GridLayout:** Menyusun kartu karakter secara vertikal dengan jarak antar kartu.
+4. **BoxLayout:** Menyusun legenda role secara vertikal.
+5. **Role Legend:** Menampilkan empat role, yaitu WARRIOR, MAGE, ARCHER, dan HEALER.
+6. **Status Bar:** Menampilkan jumlah karakter di sebelah kiri dan versi aplikasi v0.5 di sebelah kanan.
+7. **Mini-Challenge:** Karakter dengan level minimal 5 ditampilkan menggunakan warna emas dan font tebal.
+
+## 2. Pengujian Tampilan Aplikasi
+
+Pengujian dilakukan pada tiga kondisi ukuran jendela untuk memastikan daftar karakter dapat ditampilkan dan digulir dengan baik.
+
+| Kondisi | Hasil Pengujian |
+|---|---|
+| Ukuran awal | Delapan karakter ditampilkan bersama legenda role dan status bar. |
+| Ukuran besar | Area daftar karakter mendapatkan ruang tampilan lebih luas. |
+| Ukuran kecil | Scrollbar digunakan untuk melihat daftar karakter ketika ruang terbatas. |
+
+## 3. Screenshot Hasil AP16
+
+### Tampilan Awal
+
+![AP16 Tampilan Awal](screenshots/ap16-tampilan-awal.png)
+
+### Tampilan Ukuran Besar
+
+![AP16 Tampilan Besar](screenshots/ap16-tampilan-besar.png)
+
+### Tampilan Ukuran Kecil
+
+![AP16 Tampilan Kecil](screenshots/ap16-tampilan-kecil.png)
+
+## 4. Kesimpulan
+
+Melalui AP16, saya mempelajari penggunaan berbagai layout manager pada Java Swing, khususnya BorderLayout, GridLayout, dan BoxLayout. Saya juga memahami penggunaan JScrollPane untuk menampilkan daftar karakter yang dapat digulir serta penempatan status bar pada bagian bawah jendela.
+
+Pengembangan ini membuat tampilan Character Manager menjadi lebih terstruktur dan memudahkan pengguna melihat seluruh karakter meskipun ukuran jendela berubah.
+
+## 5. Link Dokumentasi Google Docs
+
+Dokumentasi lengkap pengerjaan AP16 dapat dilihat melalui tautan berikut:
+
+[Dokumentasi Google Docs — AP16 Character Manager](https://docs.google.com/document/d/1YcGiyOJkAS5YixkfXLw5qqomjOBgIpn1dApm0O8UVWw/edit?usp=sharing)
