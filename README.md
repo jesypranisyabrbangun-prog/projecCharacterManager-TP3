@@ -269,8 +269,7 @@ Nama: Jesy Pranisya Br Bangun
 NIM: 253303621230  
 Program Studi: Sistem Informasi  
 Universitas Prima Indonesia  
-Mata Kuliah: Pemrograman Berorientasi Objek
-
+Mata Kuliah: Java visual
 
 ---
 
