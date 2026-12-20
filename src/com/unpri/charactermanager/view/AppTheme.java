@@ -32,6 +32,13 @@ public final class AppTheme {
     public static final Color GOLD =
             new Color(190, 135, 0);
 
+         // WARNA VALIDASI - AP19
+  public static final Color ERROR =
+        Color.decode("#ff7675");
+
+public static final Color SUCCESS =
+        Color.decode("#55efc4");
+
     // WARNA STATUS BAR - AP16
     public static final Color BG_STATUS =
             Color.decode("#0d0d1a");
