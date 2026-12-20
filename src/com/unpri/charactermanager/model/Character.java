@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager.model;
 
 import java.util.Locale;
@@ -24,7 +23,19 @@ public class Character {
 
     // ===== CONSTRUCTOR 1 =====
     public Character(String name, CharacterType type, int level) {
-        this.name = name;
+
+        // VALIDASI AP19
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Nama karakter tidak boleh kosong");
+        }
+
+        if (type == null) {
+            throw new IllegalArgumentException(
+                    "Jenis karakter tidak boleh kosong");
+        }
+
+        this.name = name.trim();
         this.type = type;
 
         setLevel(level);
@@ -37,15 +48,11 @@ public class Character {
     public Character(int id, String name, CharacterType type,
                      int level, int hitPoints, int attackPower) {
 
+        this(name, type, level);
+
         this.id = id;
-        this.name = name;
-        this.type = type;
-        this.level = level;
         this.hitPoints = hitPoints;
         this.attackPower = attackPower;
-        this.mana = 0;
-
-        totalCharacterCreated++;
     }
 
     // ===== HELPER PRIVATE =====
@@ -96,9 +103,16 @@ public class Character {
     }
 
     public void setLevel(int level) {
-        if (level < 1) {
+
+        if (level < 1 || level > 99) {
             throw new IllegalArgumentException(
-                    "Level minimal adalah 1");
+                    "Level harus berada antara 1 sampai 99");
+        }
+
+        // MINI-CHALLENGE AP19
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                    "Level MAGE maksimal adalah 60");
         }
 
         this.level = level;
