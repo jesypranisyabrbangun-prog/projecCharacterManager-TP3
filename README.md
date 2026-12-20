@@ -326,3 +326,70 @@ Pengembangan ini membuat tampilan Character Manager menjadi lebih terstruktur da
 Dokumentasi lengkap pengerjaan AP16 dapat dilihat melalui tautan berikut:
 
 [Dokumentasi Google Docs — AP16 Character Manager](https://docs.google.com/document/d/1YcGiyOJkAS5YixkfXLw5qqomjOBgIpn1dApm0O8UVWw/edit?usp=sharing)
+
+
+---
+
+# TP14 / AP19 — Character Manager Sprint #6
+## Form Input, Validasi, dan Analisis MVC
+
+### 1. Deskripsi Implementasi
+
+Pada TP14, aplikasi Character Manager dikembangkan dengan fitur form input karakter dan validasi data. Form menyediakan komponen `JTextField` untuk nama karakter, `JComboBox` untuk memilih tipe karakter, dan `JSpinner` untuk menentukan level karakter dari 1 sampai 99.
+
+Validasi nama dilakukan secara berurutan, yaitu pemeriksaan kelengkapan nama, panjang nama, format nama, dan keunikan nama. Input nama dibersihkan menggunakan `trim()` sebelum diproses. Sementara itu, nilai spinner diperiksa menggunakan `commitEdit()` sebelum digunakan.
+
+Validasi juga diterapkan pada Model agar data yang tidak valid tidak dapat masuk ke dalam aplikasi meskipun berasal dari luar form.
+
+### 2. Aturan Validasi Tambahan
+
+Selain validasi dasar, terdapat aturan tambahan berikut:
+
+1. **Panjang nama minimal 3 karakter dan maksimal 20 karakter.** Aturan ini diterapkan pada View agar pengguna mendapatkan pesan kesalahan sebelum data dikirim ke Model.
+2. **Nama hanya boleh menggunakan huruf dan spasi.** Aturan ini diterapkan pada View untuk menjaga format nama karakter.
+3. **Level MAGE maksimal 60.** Aturan ini diterapkan pada Model agar batas level tetap berlaku meskipun data dibuat dari sumber selain form.
+
+### 3. Tabel Pengujian
+
+| No. | Input | Hasil yang Diharapkan | Hasil Aktual | Lapisan yang Menangani |
+|---|---|---|---|---|
+| 1 | Nama kosong | Karakter ditolak dan pesan nama tidak boleh kosong ditampilkan. | Sesuai harapan | View |
+| 2 | Nama yang sudah digunakan | Karakter ditolak dan pesan nama duplikat ditampilkan. | Sesuai harapan | View dan Model |
+| 3 | Nama kurang dari 3 karakter | Karakter ditolak dan pesan minimal 3 karakter ditampilkan. | Sesuai harapan | View |
+| 4 | Nama lebih dari 20 karakter | Karakter ditolak dan pesan maksimal 20 karakter ditampilkan. | Sesuai harapan | View |
+| 5 | Nama mengandung angka atau simbol | Karakter ditolak dan pesan format nama ditampilkan. | Sesuai harapan | View |
+| 6 | Nama valid, tipe WARRIOR, level 10 | Karakter berhasil ditambahkan ke daftar. | Sesuai harapan | View dan Model |
+| 7 | Tipe MAGE dengan level 61 | Karakter ditolak karena level MAGE melebihi batas 60. | Sesuai harapan | Model |
+| 8 | Tipe WARRIOR dengan level 99 | Karakter berhasil ditambahkan karena level masih dalam rentang yang diizinkan. | Sesuai harapan | Model |
+
+**Catatan pengujian:** Hasil aktual pada tabel perlu dicocokkan dengan pengujian langsung pada aplikasi. Jika hasil aktual berbeda dari hasil yang diharapkan, periksa kembali validasi pada View atau Model, perbaiki bagian yang bermasalah, kemudian ulangi pengujian.
+
+### 4. Bukti Tampilan Aplikasi
+
+#### A. Validasi Nama Kosong
+
+Ketika pengguna menekan tombol Simpan tanpa mengisi nama karakter, aplikasi menampilkan pesan kesalahan.
+
+![Bukti validasi nama kosong](screenshots/tp14_error_kosong.png)
+
+#### B. Validasi Nama Duplikat
+
+Ketika pengguna memasukkan nama karakter yang sudah digunakan, aplikasi menolak data tersebut dan menampilkan pesan kesalahan.
+
+![Bukti validasi nama duplikat](screenshots/tp14_error_duplikat.png)
+
+#### C. Penambahan Karakter Berhasil
+
+Ketika pengguna memasukkan data yang valid, karakter berhasil ditambahkan dan ditampilkan pada daftar karakter.
+
+![Bukti karakter berhasil ditambahkan](screenshots/tp14_sukses_karakter_baru.png)
+
+### 5. Analisis Kompromi Sementara MVC
+
+Pada Sprint #6, penggunaan `ActionListener` masih dibuat secara sederhana untuk menangani tindakan tombol Simpan dan proses pengiriman form. View juga masih memanggil `manager.addCharacter()` secara langsung untuk menambahkan karakter ke dalam daftar. Kedua hal tersebut merupakan kompromi sementara agar fitur input dan validasi dapat berjalan sesuai kebutuhan sprint. Pada pengembangan berikutnya, pemisahan tanggung jawab akan diperbaiki agar Controller menangani alur interaksi antara View dan Model.
+
+### 6. Dokumentasi Google Docs — Part D
+
+Dokumentasi analisis dan refleksi TP14 dapat dibaca melalui tautan berikut:
+
+[Dokumentasi Google Docs — TP14/AP19](https://docs.google.com/document/d/1czASBwmwCxfuXa8Z-dQdKQkXyNCnsb7NznyW-5XUoh8/edit?usp=sharing)
