@@ -61,4 +61,4 @@ Screenshot berikut menunjukkan hasil eksekusi aplikasi Character Manager TP3.
 
 Dokumentasi analisis dan pembahasan TP3 dapat dilihat melalui tautan berikut:
 
-[BUKA DOKUMENTASI GOOGLE DOCS TP3](https://docs.google.com/document/d/1u7Xp926uOyoA4-ykONDtI0S-yILRtdFkxvSFbVrXS6k/edit?usp=sharing)
+[BUKA DOKUMENTASI GOOGLE DOCS TP3](https://docs.google.com/document/d/1lXLCrZOvf7VDQH5Rd26rbiUlIP3XgOTxkaI3AoQY0iU/edit?usp=sharing)
